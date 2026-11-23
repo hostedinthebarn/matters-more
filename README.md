@@ -1,25 +1,39 @@
-# project-template
+# Which First
 
-The starting point for a new Hosted in the Barn project. Use **Use this template** on GitHub, then work through the `project-baseline` skill (in the vault, `shared/claude-skills/project-baseline/`) phase by phase.
+A free web app for deciding what matters most. Make a list, answer "which matters more?" two at a time, and get a ranked list you can export. It grew out of a Home Assistant panel; this version is for anyone.
 
-## What's here
+**Status:** scaffold only. Not deployed. The repo is private until launch.
 
-| File | Why |
+## Layout
+
+An npm workspaces monorepo.
+
+| Path | What |
 |---|---|
-| `BASELINE.md` | The baseline checklist. Every line gets evidence or "N/A: reason" before launch. |
-| `CLAUDE.md`, `CONTEXT.md` | Stubs: a lean orientation file and the project's terms. |
-| `docs/adr/0001-record-architecture-decisions.md` | The first ADR; copy it for each decision that is hard to reverse. |
-| `scripts/check-publish.mjs` | The deploy gate: a file-type allowlist and a secret scan over the build output. Run it before every deploy and in CI. |
-| `.env.example` | Variable names only. Real values are set with the platform's secret command. |
-| `.github/workflows/secret-scan.yml` | gitleaks over the full history on every push and PR. Private repos on our plan get no GitHub secret scanning, so this is the check. |
-| `.github/dependabot.yml` | Weekly, grouped updates for npm and GitHub Actions. |
-| `.github/pull_request_template.md` | The proof lines every PR fills in. |
-| `SECURITY.md` | How to report a problem privately. |
+| `packages/ranking-core/` | The ranking engine: pure TypeScript, no runtime dependencies. Shared with the Home Assistant panel. |
+| `src/worker/` | (later) the Cloudflare Worker: `/api/*`, auth, limits. |
+| `src/web/` | (later) the UI, served as static assets by the Worker. |
+| `migrations/` | (later) D1 migrations. |
+| `scripts/check-publish.mjs` | The deploy gate: file-type allowlist and secret scan over the build output. |
+| `docs/adr/` | Architecture decisions. |
+| `BASELINE.md` | The launch checklist, every line with evidence. |
 
-## After creating a project from this
+Stack: Cloudflare Workers with D1, TypeScript, tested with Vitest.
 
-1. Replace this README with the project's own: what it is, how to set it up, how it deploys.
-2. Fill in `CLAUDE.md` and `CONTEXT.md`, and pick a `LICENSE` (none is set here on purpose).
-3. Point `scripts/check-publish.mjs` at the real build output and trim `ALLOWED` to the types the project ships.
-4. Add the project's own CI (typecheck, lint, tests). Workflow files are written by Primary (ADR 0002 in agent-messaging); there is no deploy workflow here, because a first deploy is Gary's.
-5. Delete the `ecosystem` blocks in `dependabot.yml` that don't apply.
+## Develop
+
+Node 22.18 or later.
+
+```sh
+npm ci
+npm run typecheck
+npm test
+```
+
+## Deploy
+
+Not set up. Deploys go through `scripts/check-publish.mjs` on the build output, never the repo root, and the first deploy is run by Gary.
+
+## Licence
+
+MIT, see `LICENSE`.

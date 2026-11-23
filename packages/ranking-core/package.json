@@ -1,0 +1,11 @@
+{
+  "name": "@which-first/ranking-core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pairwise ranking engine. Pure TypeScript, no runtime dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
