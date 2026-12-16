@@ -1,10 +1,11 @@
 # Which First
 
-A free web app with accounts: make a list, answer pairwise "which matters more?" questions, get a ranked list. A funnel and proof for Hosted in the Barn, not income.
+A free web app (v1: no accounts, lists saved in the browser; accounts in v2): make a list, answer pairwise "which matters more?" questions, get a ranked list. A funnel and proof for Hosted in the Barn, not income.
 
 ## Orientation
 
-- **Stack:** Cloudflare Workers + D1, TypeScript, Vitest, npm workspaces
+- **Stack:** v1: Cloudflare Workers static assets, TypeScript, esbuild, Vitest, npm workspaces (D1 arrives with accounts in v2)
+- **Architecture:** `docs/architecture.md` (v1), ADRs in `docs/adr/`
 - **Repo:** hostedinthebarn/which-first (private until launch, then public MIT after a payload scan)
 - **Brief:** Lyren GEN-275 (vault: projects/agent-messaging/exec/reports/cto/tasks/gen-275.md)
 - **Ranking engine:** `packages/ranking-core/`, Lyren HL-4
