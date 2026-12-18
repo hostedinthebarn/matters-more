@@ -1,0 +1,8 @@
+{
+  "name": "@which-first/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Matters More: the no-accounts web page (v1). Static output in /dist, no server code.",
+  "license": "MIT",
+  "type": "module"
+}

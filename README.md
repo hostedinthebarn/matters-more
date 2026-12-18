@@ -1,8 +1,8 @@
-# Which First
+# Matters More
 
 A free web app for deciding what matters most. Make a list, answer "which matters more?" two at a time, and get a ranked list you can export. It grew out of a Home Assistant panel; this version is for anyone.
 
-**Status:** scaffold only. Not deployed. The repo is private until launch.
+**Status:** v1 built (no accounts, lists in local storage; `docs/architecture.md`). Not deployed: the first deploy and DNS are Gary's. The repo is private until launch.
 
 ## Layout
 
@@ -11,14 +11,14 @@ An npm workspaces monorepo.
 | Path | What |
 |---|---|
 | `packages/ranking-core/` | The ranking engine: pure TypeScript, no runtime dependencies. Shared with the Home Assistant panel. |
-| `src/worker/` | (later) the Cloudflare Worker: `/api/*`, auth, limits. |
-| `src/web/` | (later) the UI, served as static assets by the Worker. |
-| `migrations/` | (later) D1 migrations. |
+| `apps/web/` | The page (v1): TypeScript, no framework, esbuild. `src/store.ts` and `src/session.ts` hold the data logic (100% coverage floor), `src/ui/` the screens, `public/` the static files and the legal pages, `config.json` the limits, launch date and origin. |
+| `dist/` | The build output, and the only thing deployed (git-ignored). |
+| `wrangler.toml` | Workers static assets, `dist` only, no Worker script. |
 | `scripts/check-publish.mjs` | The deploy gate: file-type allowlist and secret scan over the build output. |
 | `docs/adr/` | Architecture decisions. |
 | `BASELINE.md` | The launch checklist, every line with evidence. |
 
-Stack: Cloudflare Workers with D1, TypeScript, tested with Vitest.
+Stack: Cloudflare Workers static assets (no server code), TypeScript, esbuild, Vitest, Playwright. D1 and accounts arrive in v2.
 
 ## Develop
 
@@ -26,13 +26,22 @@ Node 22.18 or later.
 
 ```sh
 npm ci
-npm run typecheck
-npm test
+npm run lint          # typecheck + ESLint
+npm test              # Vitest (engine, store, session, build checks)
+npm run coverage      # the same, with the 100% floor on store.ts and session.ts
+npm run build         # apps/web -> dist/
+npm run check-publish # the deploy gate on dist/
+npm run e2e           # builds, serves dist/ locally with the production headers, runs Playwright (one worker) and axe
+npm run lighthouse    # mobile Lighthouse on the built pages (needs Chrome; set CHROME_PATH if not found)
 ```
+
+`node apps/web/scripts/serve.mjs` serves a fresh build on http://127.0.0.1:4173 to look at it.
+
+Before the launch day in `apps/web/config.json` (`launch.date`, Texas time), every page is `noindex` and `robots.txt` disallows all; from the day on, a build is indexable and writes `sitemap.xml`. From that day the build also needs `legal.lastUpdated` set (the date on the privacy and terms pages), and fails without it.
 
 ## Deploy
 
-Not set up. Deploys go through `scripts/check-publish.mjs` on the build output, never the repo root, and the first deploy is run by Gary.
+Not set up. Deploys go through `scripts/check-publish.mjs` on `dist/`, never the repo root, and the first deploy is run by Gary. See the PR description for the steps.
 
 ## Licence
 

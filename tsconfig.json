@@ -2,7 +2,8 @@
   // Root typecheck: every workspace package, its tests and scripts.
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "types": ["node"]
+    "types": ["node"],
+    "lib": ["es2023", "dom", "dom.iterable"]
   },
-  "include": ["packages/*/src", "packages/*/test", "packages/*/scripts", "vitest.config.ts"]
+  "include": ["packages/*/src", "packages/*/test", "packages/*/scripts", "apps/*/src", "apps/*/test", "apps/*/e2e", "apps/*/scripts", "vitest.config.ts", "playwright.config.ts"]
 }

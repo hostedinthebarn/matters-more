@@ -15,4 +15,5 @@ export default tseslint.config(
     },
   },
   { languageOptions: { globals: globals.node } },
+  { files: ["apps/web/src/**/*.ts"], languageOptions: { globals: { ...globals.browser, __LIMITS__: "readonly" } } },
 );

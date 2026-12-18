@@ -13,6 +13,9 @@ const dir = path.resolve(process.argv[2] ?? path.join(import.meta.dirname, "..",
 export const ALLOWED = new Set([".html", ".css", ".js", ".map", ".svg", ".png", ".jpg", ".webp", ".ico",
   ".woff2", ".webmanifest", ".xml", ".txt"]);
 
+// Files with no extension that a deploy may carry: Cloudflare's headers file (same as check-payload.sh).
+export const ALLOWED_NAMES = new Set(["_headers", "_redirects"]);
+
 export const SECRET_PATTERNS = [
   /client_secret/i,
   /GOCSPX-/,
@@ -42,7 +45,7 @@ const files = walk(dir);
 for (const file of files) {
   const rel = path.relative(dir, file);
   if (path.basename(file).startsWith(".")) problems.push(`hidden file: ${rel}`);
-  if (!ALLOWED.has(path.extname(file).toLowerCase())) problems.push(`file type not on the allowlist: ${rel}`);
+  if (!ALLOWED.has(path.extname(file).toLowerCase()) && !ALLOWED_NAMES.has(path.basename(file))) problems.push(`file type not on the allowlist: ${rel}`);
   const text = fs.readFileSync(file, "latin1");
   for (const pattern of SECRET_PATTERNS) if (pattern.test(text)) problems.push(`looks like a secret (${pattern}): ${rel}`);
 }
