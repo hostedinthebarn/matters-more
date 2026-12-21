@@ -1,0 +1,19 @@
+{
+  "site": {
+    "name": "Matters More",
+    "origin": "https://mattersmore.hostedinthebarn.com"
+  },
+  "launch": {
+    "date": "2026-12-22",
+    "timeZone": "America/Chicago"
+  },
+  "limits": {
+    "maxLists": 20,
+    "maxItems": 100,
+    "maxTextLength": 200,
+    "maxListNameLength": 80
+  },
+  "legal": {
+    "lastUpdated": "20 December 2026"
+  }
+}

@@ -1,0 +1,3 @@
+# Replaced by the build: before the launch date (config.json) it disallows everything.
+User-agent: *
+Allow: /

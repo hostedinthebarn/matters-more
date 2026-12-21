@@ -8,10 +8,12 @@
 
 # Build output and local state
 dist/
-public/
+/public/
 .wrangler/
 node_modules/
 .venv/
 __pycache__/
 coverage/
 .DS_Store
+test-results/
+playwright-report/
