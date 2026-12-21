@@ -26,8 +26,8 @@ concurrency:
 env:
   TEMPLATE_REPO: hostedinthebarn/project-template
   STACK: 'node'          # SET: node | python
-  PAYLOAD_DIR: 'none'    # SET: the build output that deploys (e.g. public, dist), or none if nothing deploys to the web
-  BUILD_CMD: ''          # SET: the command that builds PAYLOAD_DIR (node: e.g. npm run build). Ignored when PAYLOAD_DIR is none
+  PAYLOAD_DIR: 'dist'    # SET: the build output that deploys (e.g. public, dist), or none if nothing deploys to the web
+  BUILD_CMD: 'npm run build' # SET: the command that builds PAYLOAD_DIR (node: e.g. npm run build). Ignored when PAYLOAD_DIR is none
   # SET: copy scripts/check-publish.mjs ALLOWED here, without dots; keep the two identical, never wider.
   ALLOWED_EXT: 'html|css|js|map|svg|png|jpg|webp|ico|woff2|webmanifest|xml|txt'
 

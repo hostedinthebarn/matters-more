@@ -1,10 +1,17 @@
-# Typecheck and unit tests on every push and PR. No deploy job: a first deploy is Gary's (gate 3).
+# Typecheck, unit tests with the coverage floor, the build, the deploy gate and the browser tests, on every push
+# and PR. No deploy job and no Cloudflare credentials: a first deploy is Gary's (gate 3).
+#
+# The daily run (SW-207): the build is noindex before launch.date in apps/web/config.json (Texas time) and
+# indexable from it, so a scheduled build tests the post-launch path every day without anyone pushing. It deploys
+# nothing; the live site flips when a build made on or after the launch day is deployed.
 name: CI
 
 on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "15 12 * * *" # 06:15 or 07:15 Texas time, after the date has turned over there
 
 permissions:
   contents: read
@@ -20,4 +27,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+      # vitest with the 100% floor on store.ts and session.ts (vitest.config.ts); it runs every unit test too.
+      - run: npm run coverage
+      - run: npm run build
+      - run: npm run check-publish
+      # Playwright uses channel "chrome": Google Chrome is preinstalled on ubuntu-latest, so no browser install.
+      - name: Chrome version
+        run: google-chrome --version
+      - run: npm run e2e
