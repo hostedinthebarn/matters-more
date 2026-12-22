@@ -1,9 +1,9 @@
 # Cloudflare Workers static assets, with no Worker script: no `main`, so no code runs on a request and there
 # is no server code to secure (docs/architecture.md "Hosting"). Headers come from the build's _headers file.
-# Nothing here deploys itself: the first deploy and DNS are Gary's (gate 3).
+# `npm run deploy` (scripts/deploy.mjs) builds, runs the publish gate, then deploys to the host in config.json.
 name = "matters-more"
 compatibility_date = "2026-12-01"
 
 [assets]
 directory = "./dist"
-not_found_handling = "404"
+not_found_handling = "none"           # a plain 404 for any path not in dist (no 404 page, no SPA fallback)

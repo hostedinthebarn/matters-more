@@ -2,7 +2,7 @@
 
 A free web app for deciding what matters most. Make a list, answer "which matters more?" two at a time, and get a ranked list you can export. It grew out of a Home Assistant panel; this version is for anyone.
 
-**Status:** v1 built (no accounts, lists in local storage; `docs/architecture.md`). Not deployed: the first deploy and DNS are Gary's. The repo is private until launch.
+**Status:** v1 built (no accounts, lists in local storage; `docs/architecture.md`). The repo is private until launch.
 
 ## Layout
 
@@ -41,7 +41,12 @@ Before the launch day in `apps/web/config.json` (`launch.date`, Texas time), eve
 
 ## Deploy
 
-Not set up. Deploys go through `scripts/check-publish.mjs` on `dist/`, never the repo root, and the first deploy is run by Gary. See the PR description for the steps.
+`npm run deploy` builds `dist/`, runs `check-publish` on it, then uploads `dist/` (never the repo root) to the host in `apps/web/config.json` (`site.origin`) as a Workers custom domain. Run it logged in to Cloudflare (`npx wrangler login`).
+
+- `npm run deploy -- --noindex` deploys a hidden build (every page noindex), for checking the live site before launch.
+- `npm run deploy -- --dry-run` does everything but the upload; CI runs it.
+
+After every deploy, check from outside: real pages 200, a made-up path 404, `/package.json`, `/.git/config` and `/src/store.ts` 404.
 
 ## Licence
 
