@@ -31,6 +31,9 @@ jobs:
       - run: npm run coverage
       - run: npm run build
       - run: npm run check-publish
+      # The deploy path without the upload: wrangler validates wrangler.toml (SW-202 found an invalid
+      # not_found_handling value that no other step read).
+      - run: npm run deploy -- --dry-run
       # Playwright uses channel "chrome": Google Chrome is preinstalled on ubuntu-latest, so no browser install.
       - name: Chrome version
         run: google-chrome --version
