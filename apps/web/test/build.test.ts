@@ -61,6 +61,9 @@ describe("what the privacy text relies on (GEN-562)", () => {
     expect(h).toContain("Strict-Transport-Security:");
     expect(h).toContain("X-Content-Type-Options: nosniff");
     expect(h).toContain("Referrer-Policy: no-referrer");
+    // GEN-569: Cloudflare leaves a no-transform response alone, so it injects no Web Analytics beacon,
+    // Rocket Loader or email obfuscation into the pages (the zone keeps Web Analytics for other hosts)
+    expect(h).toMatch(/^\s*Cache-Control: [^\n]*\bno-transform\b/m);
   });
   it("loads nothing from another origin: no external script, style, image, font, frame or import", async () => {
     const dir = await at("origin", "2027-01-05T00:00:00Z");
