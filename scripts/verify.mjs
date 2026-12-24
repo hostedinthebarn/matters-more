@@ -23,7 +23,15 @@ export function servedPaths(dir) {
 
 /** Every problem found, as a list of lines. Empty means the site is right. */
 export async function problems({ dir, origin, sensitive = SENSITIVE, get = fetch }) {
-  const ask = (p) => get(origin + p, { redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(10_000) });
+  const base = new URL(origin);
+  if (!["http:", "https:"].includes(base.protocol)) throw new Error(`origin must be http(s): ${origin}`);
+  // Built file names and config values reach the request address, so encode each path segment and pin the host:
+  // a name can't change where the request goes.
+  const ask = (p) => {
+    const target = new URL(p.split("/").map((s) => encodeURIComponent(s)).join("/"), base.origin);
+    if (target.origin !== base.origin) throw new Error(`refusing request outside ${base.origin}: ${p}`);
+    return get(target, { redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(10_000) });
+  };
   const files = servedPaths(dir);
   if (files.length === 0) return [`no files in ${dir}: build first`];
   const real = files.map(async ({ file, url }) => {
