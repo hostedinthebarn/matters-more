@@ -10,8 +10,8 @@ A free web app (v1: no accounts, lists saved in the browser; accounts in v2): ma
 - **Brief:** Lyren GEN-275 (vault: projects/agent-messaging/exec/reports/cto/tasks/gen-275.md)
 - **Ranking engine:** `packages/ranking-core/`, Lyren HL-4
 - **Web app:** `apps/web/` (build: `npm run build`; limits, launch date and origin in `apps/web/config.json`). Legal pages are Counsel's text from GEN-557, in `apps/web/public/privacy/` and `terms/`; change them only through Counsel.
-- **Live at:** not deployed
-- **Deploy:** not set up; the first deploy is Gary's
+- **Live at:** https://mattersmore.hostedinthebarn.com
+- **Deploy:** merging to `main` deploys, once CI passes (`deploy` job in `ci.yml`). By hand: `npm run deploy`
 
 ## Rules for this repo
 

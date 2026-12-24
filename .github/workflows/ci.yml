@@ -1,9 +1,9 @@
 # Typecheck, unit tests with the coverage floor, the build, the deploy gate and the browser tests, on every push
-# and PR. No deploy job and no Cloudflare credentials: a first deploy is Gary's (gate 3).
+# and PR. A push to main that passes them all is then deployed (Gary, 2026-12-24).
 #
 # The daily run (SW-207): the build is noindex before launch.date in apps/web/config.json (Texas time) and
-# indexable from it, so a scheduled build tests the post-launch path every day without anyone pushing. It deploys
-# nothing; the live site flips when a build made on or after the launch day is deployed.
+# indexable from it, so a scheduled build tests the post-launch path every day without anyone pushing. It
+# deploys nothing.
 name: CI
 
 on:
@@ -38,3 +38,30 @@ jobs:
       - name: Chrome version
         run: google-chrome --version
       - run: npm run e2e
+
+  # `npm run deploy` is the same command as a manual deploy: build, publish gate (allowlist and secret scan),
+  # upload, then scripts/verify.mjs from the public internet. The Cloudflare credentials are secrets of the
+  # `production` environment, which only main can use.
+  deploy:
+    needs: [test]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment: production
+    # One deploy at a time, in order; a newer push waits rather than racing.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Nothing here pushes; don't leave the token in .git/config for later steps.
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
