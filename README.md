@@ -15,6 +15,7 @@ An npm workspaces monorepo.
 | `dist/` | The build output, and the only thing deployed (git-ignored). |
 | `wrangler.toml` | Workers static assets, `dist` only, no Worker script. |
 | `scripts/check-publish.mjs` | The deploy gate: file-type allowlist and secret scan over the build output. |
+| `scripts/verify.mjs` | The check of the live site after a deploy. |
 | `docs/adr/` | Architecture decisions. |
 | `BASELINE.md` | The launch checklist, every line with evidence. |
 
@@ -41,12 +42,12 @@ Before the launch day in `apps/web/config.json` (`launch.date`, Texas time), eve
 
 ## Deploy
 
-`npm run deploy` builds `dist/`, runs `check-publish` on it, then uploads `dist/` (never the repo root) to the host in `apps/web/config.json` (`site.origin`) as a Workers custom domain. Run it logged in to Cloudflare (`npx wrangler login`).
+`npm run deploy` builds `dist/`, runs `check-publish` on it, then uploads `dist/` (never the repo root) to the host in `apps/web/config.json` (`site.origin`) as a Workers custom domain. It ends with `scripts/verify.mjs`, which checks the live site from outside. Merging to `main` runs it once the tests pass. To run it by hand, log in to Cloudflare first (`npx wrangler login`).
 
 - `npm run deploy -- --noindex` deploys a hidden build (every page noindex), for checking the live site before launch.
 - `npm run deploy -- --dry-run` does everything but the upload; CI runs it.
 
-After every deploy, check from outside: real pages 200, a made-up path 404, `/package.json`, `/.git/config` and `/src/store.ts` 404.
+`node scripts/verify.mjs` runs the outside check on its own: every built file must be live and identical, and a made-up path and the source and config paths must be 404.
 
 ## Licence
 
