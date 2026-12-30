@@ -2,7 +2,7 @@
 
 A free web app for deciding what matters most. Make a list, answer "which matters more?" two at a time, and get a ranked list you can export. It grew out of a Home Assistant panel; this version is for anyone.
 
-**Status:** v1 built (no accounts, lists in local storage; `docs/architecture.md`). The repo is private until launch.
+**Status:** v1 is live at https://mattersmore.hostedinthebarn.com (no accounts, lists in local storage; `docs/architecture.md`).
 
 ## Layout
 
