@@ -39,5 +39,8 @@
     "typescript-eslint": "8.77.0",
     "vitest": "5.1.2",
     "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "ws": "^8.23.4"
   }
 }
